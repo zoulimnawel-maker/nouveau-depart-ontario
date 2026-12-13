@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveau Départ Ontario</title>
+<meta name="claude:search" content="Application trilingue (français, anglais, arabe) de liste de vérification pour s'installer en Ontario au Canada, avec des ressources locales à Ottawa. On choisit sa langue et son statut, puis on coche les démarches par catégorie : papiers, logement, emploi, école et famille, études au collège ou à l'université, vie quotidienne. Chaque catégorie terminée reçoit un tampon, comme un passeport. Ressources locales avec numéros de téléphone.">
+<meta name="theme-color" content="#8e0b20">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15090b);--ink:light-dark(#1a1214,#f6eeee);--soft:light-dark(#6b5a5d,#bfaeb1);--red:light-dark(#c8102e,#ff4d63);--deep:light-dark(#8e0b20,#2a0f14);--line:light-dark(#eadfe0,#3a2328);--card:light-dark(#fbf7f7,#1f1013);--ink2:light-dark(#1d4ed8,#7fa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:'Noto Kufi Arabic',Archivo,system-ui,sans-serif;line-height:1.7}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink2);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:22px 0;position:relative;overflow:hidden}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:14px}
+.langs button{min-height:40px;min-width:44px;padding:6px 12px;border-radius:8px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:600}
+.langs button[aria-pressed=true]{background:#fff;color:#8e0b20;border-color:#fff}
+.hero .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.hero h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+.hero p{margin:8px 0 0;max-width:34em;opacity:.92}
+.badge{width:118px;height:118px;border:4px solid #fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:'Special Elite',monospace;transform:rotate(-12deg);font-size:13px;line-height:1.2}
+html[lang=ar] .badge{font-family:'Noto Kufi Arabic'}
+.badge b{display:block;font-size:30px;font-family:Archivo;font-weight:800}
+#pct,#cnt{direction:ltr;unicode-bidi:isolate}
+.leaf{position:absolute;inset-inline-end:-40px;bottom:-60px;width:260px;opacity:.12;fill:#fff;pointer-events:none}
+@media(max-width:520px){.badge{width:92px;height:92px;font-size:11px}.badge b{font-size:24px}}
+</style>
+<header class="hero">
+<svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5l7 14 9-4-3 20 12-10 3 8 12-2-6 16 6 3-22 16 3 9-19-3v23h-4V75l-19 3 3-9-22-16 6-3-6-16 12 2 3-8 12 10-3-20 9 4z"/></svg>
+<div class="wrap">
+<div class="langs" id="langs" role="group" aria-label="Langue / Language / اللغة"></div>
+<div class="row">
+<div>
+<h1 id="h1">Nouveau Départ Ontario</h1>
+<p id="intro"></p>
+</div>
+<div class="badge" aria-live="polite"><span><span id="plbl"></span><b id="pct">0 %</b><span id="cnt">0 / 0</span></span></div>
+</div>
+</div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.lbl{font-size:13px;color:var(--soft);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<nav class="bar"><div class="wrap">
+<p class="lbl" id="slbl"></p>
+<div class="chips" id="statuts"></div>
+</div></nav>
+
+<style>
+main{padding:22px 0 40px}
+.toc{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--line);padding:6px 4px;font-weight:600;font-size:15px}
+.toc a.ok{border-color:var(--red)}
+.cat{border:2px solid var(--line);border-radius:14px;padding:18px;margin-bottom:22px;position:relative;background:var(--bg)}
+.cat h2{font-size:clamp(24px,4vw,32px);padding-inline-end:120px}
+.cat .num{font-family:'Special Elite',monospace;color:var(--red);font-size:14px}
+html[lang=ar] .cat .num{font-family:inherit}
+.prog{height:8px;background:var(--line);border-radius:8px;margin:12px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.stamp{position:absolute;top:14px;inset-inline-end:16px;font-family:'Special Elite',monospace;color:var(--ink2);border:3px double var(--ink2);border-radius:8px;padding:6px 10px;transform:rotate(9deg);font-size:15px;text-align:center;line-height:1.15;opacity:0;scale:1.6;transition:opacity .3s,scale .3s;pointer-events:none;background:var(--bg)}
+html[lang=ar] .stamp{font-family:inherit}
+.cat.done .stamp{opacity:.9;scale:1}
+.cnt{color:var(--soft);font-size:14px}
+ul{list-style:none;padding:0;margin:10px 0 0}
+li.it label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer}
+li.it input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red)}
+li.it b{font-weight:600;display:block}
+li.it small{color:var(--soft);font-size:14px;display:block}
+li.it .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--red);margin-top:4px}
+li.it input:checked+span b{text-decoration:line-through;color:var(--soft)}
+h3{font-size:17px;margin:18px 0 8px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.r{background:var(--card);border-radius:10px;padding:12px 14px}
+.r b{display:block}
+.r span{font-size:14px;color:var(--soft);display:block}
+.r a{display:inline-block;margin-top:6px;color:var(--red);font-weight:800;text-decoration:none;font-size:17px;direction:ltr;unicode-bidi:isolate}
+</style>
+<main><div class="wrap">
+<div class="toc" id="toc"></div>
+<div id="cats"></div>
+</div></main>
+
+<style>
+footer{background:var(--deep);color:#fff;padding:22px 0;font-size:14px}
+footer p{margin:0 0 10px;max-width:60em}
+footer button{background:transparent;color:#fff;border:2px solid #fff;border-radius:8px;min-height:44px;padding:8px 14px}
+</style>
+<footer><div class="wrap">
+<p id="f1"></p>
+<p id="f2"></p>
+<button id="reset" type="button"></button>
+</div></footer>
+
+<script>
+{
+const T={
+fr:{h1:"Nouveau Départ Ontario",intro:"Votre passeport d'installation en Ontario : choisissez votre statut, cochez chaque démarche, et récoltez un tampon par étape terminée. Ressources locales : Ottawa pour commencer, d'autres villes bientôt.",plbl:"Progression",slbl:"Mon statut",step:"Étape",of:"sur",doneTxt:"faites",fin:"étape terminée",res:"Ressources à Ottawa",stamp:"COMPLÉTÉ<br>ONTARIO",f1:"Mis à jour en décembre 2026. Les règles changent souvent : vérifiez toujours auprès de la source officielle (IRCC, Service Canada, ServiceOntario) avant d'agir. Ceci n'est pas un avis juridique.",f2:"Projet indépendant, sans lien avec le gouvernement du Canada ni avec les organismes cités. Aucune donnée personnelle n'est recueillie : vos cases cochées restent dans votre navigateur.",reset:"Tout décocher"},
+en:{h1:"Nouveau Départ Ontario",intro:"Your settlement passport for Ontario: choose your status, check off each step, and collect a stamp for every stage you finish. Local resources: Ottawa first, more cities coming soon.",plbl:"Progress",slbl:"My status",step:"Step",of:"of",doneTxt:"done",fin:"stage complete",res:"Resources in Ottawa",stamp:"COMPLETED<br>ONTARIO",f1:"Updated December 2026. Rules change often: always check the official source (IRCC, Service Canada, ServiceOntario) before acting. This is not legal advice.",f2:"Independent project, not affiliated with the Government of Canada or the organizations listed. No personal data is collected: your checkmarks stay in your browser.",reset:"Uncheck all"},
+ar:{h1:"نوفو ديبار أونتاريو",intro:"جواز سفرك للاستقرار في أونتاريو: اختر وضعك، وضع علامة على كل خطوة، واحصل على ختم عند إنهاء كل مرحلة. الموارد المحلية: أوتاوا أولًا، ومدن أخرى قريبًا.",plbl:"التقدّم",slbl:"وضعي",step:"المرحلة",of:"من",doneTxt:"منجزة",fin:"اكتملت المرحلة",res:"موارد في أوتاوا",stamp:"مكتمل<br>أونتاريو",f1:"آخر تحديث: ديسمبر 2026. القواعد تتغيّر كثيرًا: تحقّق دائمًا من المصدر الرسمي (IRCC، Service Canada، ServiceOntario) قبل أي إجراء. هذه ليست استشارة قانونية.",f2:"مشروع مستقل لا علاقة له بحكومة كندا ولا بالمنظمات المذكورة. لا نجمع أي بيانات شخصية: علاماتك تبقى في متصفحك فقط.",reset:"إلغاء كل العلامات"}
+};
+const S={
+tous:{fr:"Tous les statuts",en:"All statuses",ar:"كل الأوضاع"},
+rp:{fr:"Résident permanent",en:"Permanent resident",ar:"مقيم دائم"},
+etu:{fr:"Étudiant international",en:"International student",ar:"طالب دولي"},
+trav:{fr:"Travailleur temporaire",en:"Temporary worker",ar:"عامل مؤقت"},
+ref:{fr:"Réfugié / demandeur d'asile",en:"Refugee / asylum claimant",ar:"لاجئ / طالب لجوء"}
+};
+const C=[
+{id:"papiers",n:{fr:"Papiers essentiels",en:"Essential documents",ar:"الوثائق الأساسية"},items:[
+{t:{fr:"Demander le numéro d'assurance sociale (NAS)",en:"Apply for your Social Insurance Number (SIN)",ar:"اطلب رقم التأمين الاجتماعي (SIN)"},d:{fr:"Chez Service Canada, dès l'arrivée. Il est obligatoire pour travailler et pour recevoir des prestations.",en:"At Service Canada, as soon as you arrive. You need it to work and to receive benefits.",ar:"لدى Service Canada فور وصولك. هو ضروري للعمل وللحصول على الإعانات."}},
+{t:{fr:"Signer et garder une copie de la carte de RP",en:"Sign your PR card and keep a copy",ar:"وقّع بطاقة الإقامة الدائمة واحتفظ بنسخة منها"},d:{fr:"Gardez une photo de la carte et de la confirmation de résidence permanente.",en:"Keep a photo of the card and of your Confirmation of Permanent Residence.",ar:"احتفظ بصورة للبطاقة ولوثيقة تأكيد الإقامة الدائمة."},s:["rp"]},
+{t:{fr:"Demander la carte Santé de l'Ontario (OHIP)",en:"Apply for your Ontario Health card (OHIP)",ar:"اطلب بطاقة الصحة في أونتاريو (OHIP)"},d:{fr:"À ServiceOntario, avec vos pièces d'identité et une preuve d'adresse. L'admissibilité dépend du statut.",en:"At ServiceOntario, with your ID and proof of address. Eligibility depends on your status.",ar:"لدى ServiceOntario مع وثائق الهوية وإثبات العنوان. الأهلية تعتمد على وضعك."},s:["rp","trav"]},
+{t:{fr:"Adhérer à l'assurance santé de votre établissement",en:"Join your school's health insurance plan",ar:"انضم إلى التأمين الصحي لمؤسستك التعليمية"},d:{fr:"Les étudiants internationaux n'ont pas l'OHIP : c'est l'UHIP dans les universités, ou le régime propre au collège.",en:"International students are not covered by OHIP: universities use UHIP, colleges have their own plan.",ar:"الطلاب الدوليون لا يحصلون على OHIP: في الجامعات يوجد UHIP، وللكليات تأمينها الخاص."},s:["etu"]},
+{t:{fr:"Noter la date d'expiration de votre permis",en:"Note your permit's expiry date",ar:"سجّل تاريخ انتهاء تصريحك"},d:{fr:"Demandez la prolongation avant l'expiration pour garder votre statut.",en:"Apply to extend it before it expires to keep your status.",ar:"اطلب التمديد قبل انتهاء الصلاحية للحفاظ على وضعك."},s:["etu","trav"]},
+{t:{fr:"Confirmer votre couverture du PFSI",en:"Confirm your IFHP coverage",ar:"تأكّد من تغطيتك ببرنامج الصحة الفيدرالي المؤقت (IFHP)"},d:{fr:"Le Programme fédéral de santé intérimaire couvre les soins de base des demandeurs d'asile.",en:"The Interim Federal Health Program covers basic health care for asylum claimants.",ar:"يغطي هذا البرنامج الرعاية الصحية الأساسية لطالبي اللجوء."},s:["ref"]},
+{t:{fr:"Respecter le délai du formulaire FDA",en:"Meet the deadline for your Basis of Claim (BOC) form",ar:"احترم موعد تقديم استمارة أساس طلب اللجوء (BOC)"},d:{fr:"Le Fondement de la demande d'asile doit être remis dans les délais indiqués sur vos documents. Faites-vous aider.",en:"The BOC form must be submitted within the deadline shown on your documents. Get help with it.",ar:"يجب تقديمها في الموعد المذكور في وثائقك. اطلب المساعدة."},s:["ref"]},
+{t:{fr:"Ouvrir un compte bancaire",en:"Open a bank account",ar:"افتح حسابًا بنكيًا"},d:{fr:"Plusieurs banques ont des forfaits gratuits pour nouveaux arrivants pendant la première année.",en:"Several banks offer free newcomer packages for the first year.",ar:"تقدّم عدة بنوك باقات مجانية للقادمين الجدد خلال السنة الأولى."}},
+{t:{fr:"Vérifier si votre permis de conduire peut être échangé",en:"Check whether your driver's licence can be exchanged",ar:"تحقّق مما إذا كان يمكن استبدال رخصة قيادتك"},d:{fr:"Sinon, il faut passer les examens G1, G2 puis G en Ontario.",en:"If not, you must take the G1, G2 and G tests in Ontario.",ar:"وإلا يجب اجتياز امتحانات G1 ثم G2 ثم G في أونتاريو."}}
+],res:[
+{n:"Service Canada",i:{fr:"NAS, prestations, renseignements fédéraux",en:"SIN, benefits, federal information",ar:"رقم التأمين الاجتماعي، الإعانات، المعلومات الفيدرالية"},p:"1-800-622-6232"},
+{n:"ServiceOntario",i:{fr:"Carte Santé, permis de conduire, pièces d'identité",en:"Health card, driver's licence, ID",ar:"بطاقة الصحة، رخصة القيادة، وثائق الهوية"},p:"1-800-267-8097"},
+{n:{fr:"Aide juridique Ontario",en:"Legal Aid Ontario",ar:"المساعدة القانونية في أونتاريو"},i:{fr:"Aide juridique gratuite, notamment pour les demandes d'asile",en:"Free legal help, including for refugee claims",ar:"مساعدة قانونية مجانية، خاصة لطلبات اللجوء"},p:"1-800-668-8258",s:["ref"]}
+]},
+{id:"logement",n:{fr:"Logement",en:"Housing",ar:"السكن"},items:[
+{t:{fr:"Exiger le bail type de l'Ontario",en:"Ask for Ontario's standard lease",ar:"اطلب عقد الإيجار الموحّد لأونتاريو"},d:{fr:"La plupart des locations doivent utiliser ce bail standard. Lisez-le avant de signer.",en:"Most rentals must use this standard lease. Read it before signing.",ar:"يجب استخدام هذا العقد في معظم الإيجارات. اقرأه قبل التوقيع."}},
+{t:{fr:"Ne payer que le dépôt permis",en:"Pay only the deposit allowed",ar:"لا تدفع إلا التأمين المسموح به"},d:{fr:"En Ontario, le propriétaire peut demander au plus le loyer du dernier mois (et un dépôt de clé remboursable).",en:"In Ontario, a landlord can ask at most for last month's rent (and a refundable key deposit).",ar:"في أونتاريو، يحق للمالك أن يطلب على الأكثر إيجار الشهر الأخير (وتأمينًا مستردًا للمفتاح)."}},
+{t:{fr:"Visiter avant de payer quoi que ce soit",en:"Visit before paying anything",ar:"زر السكن قبل دفع أي مبلغ"},d:{fr:"Les fausses annonces sont fréquentes : jamais de virement pour un logement non visité.",en:"Fake listings are common: never send money for a place you haven't seen.",ar:"الإعلانات المزيفة كثيرة: لا ترسل أي مال لسكن لم تزره."}},
+{t:{fr:"Souscrire une assurance habitation",en:"Get tenant insurance",ar:"اشترك في تأمين السكن"},d:{fr:"Souvent exigée par le propriétaire avant la remise des clés.",en:"Landlords often require it before handing over the keys.",ar:"غالبًا ما يطلبه المالك قبل تسليم المفاتيح."}},
+{t:{fr:"Demander une aide au logement temporaire",en:"Ask for temporary housing help",ar:"اطلب مساعدة في السكن المؤقت"},d:{fr:"Les organismes d'accueil orientent vers les refuges et l'hébergement de transition.",en:"Settlement agencies can refer you to shelters and transitional housing.",ar:"توجّهك منظمات الاستقبال إلى الملاجئ والسكن الانتقالي."},s:["ref"]}
+],res:[
+{n:{fr:"Commission de la location immobilière (CLI)",en:"Landlord and Tenant Board (LTB)",ar:"هيئة الملاك والمستأجرين (LTB)"},i:{fr:"Droits et obligations des locataires, dépôt de requêtes",en:"Tenant rights and duties, filing applications",ar:"حقوق وواجبات المستأجرين وتقديم الطلبات"},p:"1-888-332-3234"},
+{n:"OCISO",i:{fr:"Services d'établissement et accompagnement logement",en:"Settlement services and housing support",ar:"خدمات الاستقرار والمرافقة في السكن"},p:"613-725-0202"}
+]},
+{id:"emploi",n:{fr:"Emploi",en:"Employment",ar:"العمل"},items:[
+{t:{fr:"Adapter votre CV au format canadien",en:"Adapt your résumé to the Canadian format",ar:"كيّف سيرتك الذاتية مع النموذج الكندي"},d:{fr:"Une ou deux pages, sans photo, ni âge, ni état civil.",en:"One or two pages, no photo, age or marital status.",ar:"صفحة أو صفحتان، بدون صورة ولا عمر ولا حالة اجتماعية."}},
+{t:{fr:"Faire évaluer vos diplômes",en:"Get your credentials assessed",ar:"قم بتقييم شهاداتك"},d:{fr:"Une évaluation reconnue (comme WES) aide les employeurs à comprendre vos études.",en:"A recognized assessment (such as WES) helps employers understand your education.",ar:"تقييم معترف به (مثل WES) يساعد أصحاب العمل على فهم دراستك."}},
+{t:{fr:"Réseauter sur LinkedIn et aux évènements locaux",en:"Network on LinkedIn and at local events",ar:"وسّع شبكة علاقاتك على LinkedIn وفي الفعاليات المحلية"},d:{fr:"Une large part des postes se pourvoit par le réseau, pas par les annonces.",en:"Many jobs are filled through networking, not job postings.",ar:"كثير من الوظائف تُشغل عن طريق المعارف وليس الإعلانات."}},
+{t:{fr:"Vérifier vos heures de travail permises",en:"Check how many hours you may work",ar:"تحقّق من عدد ساعات العمل المسموح بها"},d:{fr:"Le permis d'études limite les heures hors campus pendant les sessions. Consultez la règle à jour sur le site d'IRCC.",en:"A study permit limits off-campus hours during terms. Check the current rule on the IRCC website.",ar:"تصريح الدراسة يحدّد ساعات العمل خارج الحرم خلال الفصول. راجع القاعدة الحالية على موقع IRCC."},s:["etu"]},
+{t:{fr:"Vérifier les conditions de votre permis de travail",en:"Check your work permit conditions",ar:"تحقّق من شروط تصريح عملك"},d:{fr:"Permis fermé (un seul employeur) ou ouvert : changer d'emploi sans vérifier peut causer des problèmes.",en:"Closed (one employer) or open permit: changing jobs without checking can cause problems.",ar:"تصريح مغلق (صاحب عمل واحد) أو مفتوح: تغيير العمل دون التحقق قد يسبب مشاكل."},s:["trav"]},
+{t:{fr:"Demander un permis de travail",en:"Apply for a work permit",ar:"اطلب تصريح عمل"},d:{fr:"Les demandeurs d'asile peuvent en obtenir un pendant l'étude de leur demande.",en:"Asylum claimants can get one while their claim is being processed.",ar:"يمكن لطالبي اللجوء الحصول عليه أثناء دراسة طلبهم."},s:["ref"]}
+],res:[
+{n:{fr:"OCISO — services d'emploi",en:"OCISO — employment services",ar:"OCISO — خدمات التوظيف"},i:{fr:"Mentorat, ateliers CV, gratuits pour nouveaux arrivants",en:"Mentoring, résumé workshops, free for newcomers",ar:"إرشاد مهني وورشات للسيرة الذاتية، مجانًا للقادمين الجدد"},p:"613-725-0202"},
+{n:"World Education Services (WES)",i:{fr:"Évaluation des diplômes étrangers, en ligne",en:"Foreign credential assessment, online",ar:"تقييم الشهادات الأجنبية عبر الإنترنت"}}
+]},
+{id:"famille",n:{fr:"Éducation et famille",en:"Education and family",ar:"التعليم والعائلة"},items:[
+{t:{fr:"Inscrire les enfants à l'école du quartier",en:"Register your children at the local school",ar:"سجّل أطفالك في مدرسة الحي"},d:{fr:"Quatre conseils à Ottawa : public ou catholique, en français ou en anglais. L'école dépend de votre adresse.",en:"Ottawa has four school boards: public or Catholic, French or English. Your school depends on your address.",ar:"في أوتاوا أربعة مجالس مدرسية: عامة أو كاثوليكية، بالفرنسية أو الإنجليزية. المدرسة تحدّد حسب عنوانك."}},
+{t:{fr:"Demander l'Allocation canadienne pour enfants",en:"Apply for the Canada Child Benefit",ar:"اطلب الإعانة الكندية للأطفال"},d:{fr:"Versée chaque mois. Il faut faire la demande, puis produire une déclaration de revenus chaque année.",en:"Paid monthly. You must apply, then file a tax return every year.",ar:"تُدفع شهريًا. يجب تقديم الطلب، ثم تقديم التصريح الضريبي كل سنة."},s:["rp","ref","trav"]},
+{t:{fr:"S'inscrire tôt sur les listes de garderie",en:"Join daycare waiting lists early",ar:"سجّل مبكرًا في قوائم انتظار الحضانة"},d:{fr:"Les listes d'attente sont longues à Ottawa.",en:"Waiting lists are long in Ottawa.",ar:"قوائم الانتظار طويلة في أوتاوا."}},
+{t:{fr:"S'inscrire aux cours de langue gratuits (CLIC / LINC)",en:"Sign up for free language classes (LINC / CLIC)",ar:"سجّل في دروس اللغة المجانية (LINC / CLIC)"},d:{fr:"Financés par le gouvernement fédéral pour les résidents permanents et les réfugiés.",en:"Funded by the federal government for permanent residents and refugees.",ar:"تموّلها الحكومة الفيدرالية للمقيمين الدائمين واللاجئين."},s:["rp","ref"]}
+],res:[
+{n:{fr:"CEPEO — écoles publiques francophones",en:"CEPEO — French public schools",ar:"CEPEO — المدارس العامة الفرنكوفونية"},i:{fr:"Inscription scolaire",en:"School registration",ar:"التسجيل المدرسي"},p:"613-742-8960"},
+{n:{fr:"OCISO — agents de liaison scolaire",en:"OCISO — school liaison workers",ar:"OCISO — وسطاء مدرسيون"},i:{fr:"Aide aux familles dans les écoles",en:"Support for families in schools",ar:"دعم العائلات في المدارس"},p:"613-725-0202"}
+]},
+{id:"etudes",n:{fr:"Études au collège ou à l'université",en:"College or university studies",ar:"الدراسة في الكلية أو الجامعة"},items:[
+{t:{fr:"Choisir un programme et un établissement",en:"Choose a program and a school",ar:"اختر برنامجًا ومؤسسة تعليمية"},d:{fr:"Collège (diplôme pratique, 1 à 3 ans) ou université (baccalauréat). En français à Ottawa : Collège La Cité et l'Université d'Ottawa (bilingue).",en:"College (hands-on diploma, 1 to 3 years) or university (bachelor's degree). In French in Ottawa: Collège La Cité and the University of Ottawa (bilingual).",ar:"كلية (دبلوم تطبيقي من سنة إلى 3 سنوات) أو جامعة (بكالوريوس). بالفرنسية في أوتاوا: Collège La Cité وجامعة أوتاوا (ثنائية اللغة)."}},
+{t:{fr:"Faire évaluer vos diplômes et relevés de notes",en:"Get your diplomas and transcripts assessed",ar:"قم بتقييم شهاداتك وكشوف نقاطك"},d:{fr:"Demandez à l'établissement quelle évaluation il accepte avant de payer, et faites traduire vos documents si nécessaire.",en:"Ask the school which assessment it accepts before paying, and get your documents translated if needed.",ar:"اسأل المؤسسة عن التقييم الذي تقبله قبل الدفع، وترجم وثائقك إذا لزم الأمر."}},
+{t:{fr:"Vérifier si un test de langue est exigé",en:"Check whether a language test is required",ar:"تحقّق مما إذا كان اختبار اللغة مطلوبًا"},d:{fr:"Pour étudier en français ou en anglais, l'établissement peut demander un test ou une preuve de niveau.",en:"To study in French or English, the school may ask for a test or proof of your level.",ar:"للدراسة بالفرنسية أو الإنجليزية، قد تطلب المؤسسة اختبارًا أو إثباتًا لمستواك."}},
+{t:{fr:"Déposer votre demande d'admission",en:"Submit your application",ar:"قدّم طلب القبول"},d:{fr:"Collèges : ontariocolleges.ca. Universités : OUAC (ouac.on.ca). Pour étudier à temps partiel, on s'inscrit souvent directement auprès de l'établissement. Respectez les dates limites.",en:"Colleges: ontariocolleges.ca. Universities: OUAC (ouac.on.ca). Part-time students often apply directly to the school. Watch the deadlines.",ar:"الكليات: ontariocolleges.ca. الجامعات: OUAC (ouac.on.ca). للدراسة بدوام جزئي، يكون التسجيل غالبًا مباشرة لدى المؤسسة. احترم المواعيد النهائية."}},
+{t:{fr:"Demander la reconnaissance des acquis",en:"Ask for prior learning recognition",ar:"اطلب الاعتراف بمكتسباتك السابقة"},d:{fr:"Vos études ou votre expérience peuvent remplacer certains cours et raccourcir votre programme. Renseignez-vous auprès de l'établissement.",en:"Your past studies or experience may replace some courses and shorten your program. Ask the school.",ar:"قد تعوّض دراستك أو خبرتك السابقة بعض المواد وتختصر مدة برنامجك. استفسر لدى المؤسسة."}},
+{t:{fr:"Demander l'aide financière RAFEO (OSAP)",en:"Apply for OSAP financial aid",ar:"اطلب المساعدة المالية OSAP"},d:{fr:"Bourses et prêts de l'Ontario pour les citoyens, les résidents permanents et les personnes protégées. Vérifiez votre admissibilité sur le site du RAFEO.",en:"Ontario grants and loans for citizens, permanent residents and protected persons. Check your eligibility on the OSAP website.",ar:"منح وقروض من أونتاريو للمواطنين والمقيمين الدائمين والأشخاص المحميين. تحقّق من أهليتك على موقع OSAP."},s:["rp","ref"]},
+{t:{fr:"Regarder les programmes de transition",en:"Look into bridging programs",ar:"اطّلع على برامج التأهيل (Bridging)"},d:{fr:"Pour les professionnels formés à l'étranger qui veulent retrouver leur métier au Canada, souvent plus courts qu'un nouveau diplôme.",en:"For internationally trained professionals returning to their field in Canada, often shorter than a new degree.",ar:"للمهنيين المكوَّنين في الخارج الراغبين في العودة إلى مهنتهم في كندا، وغالبًا ما تكون أقصر من شهادة جديدة."},s:["rp","ref","trav"]},
+{t:{fr:"Garder votre permis d'études valide si vous changez de programme",en:"Keep your study permit valid if you change programs",ar:"حافظ على صلاحية تصريح دراستك إذا غيّرت البرنامج"},d:{fr:"Un changement d'établissement ou de niveau d'études peut avoir des conséquences sur votre permis. Vérifiez les règles d'IRCC avant.",en:"Changing schools or study levels can affect your permit. Check IRCC's rules first.",ar:"تغيير المؤسسة أو المستوى الدراسي قد يؤثر على تصريحك. تحقّق من قواعد IRCC قبل ذلك."},s:["etu"]}
+],res:[
+{n:"ontariocolleges.ca",i:{fr:"Demandes d'admission aux collèges publics de l'Ontario",en:"Applications to Ontario's public colleges",ar:"طلبات القبول في الكليات العامة بأونتاريو"},u:"https://www.ontariocolleges.ca"},
+{n:"OUAC",i:{fr:"Demandes d'admission aux universités de l'Ontario",en:"Applications to Ontario universities",ar:"طلبات القبول في جامعات أونتاريو"},u:"https://www.ouac.on.ca"},
+{n:{fr:"RAFEO",en:"OSAP",ar:"OSAP"},i:{fr:"Aide financière aux études de l'Ontario",en:"Ontario Student Assistance Program",ar:"برنامج المساعدة المالية للطلاب في أونتاريو"},u:"https://www.ontario.ca/page/osap-ontario-student-assistance-program",s:["rp","ref"]},
+{n:"Collège La Cité",i:{fr:"Collège francophone à Ottawa",en:"French-language college in Ottawa",ar:"كلية فرنكوفونية في أوتاوا"},u:"https://www.collegelacite.ca"},
+{n:{fr:"Université d'Ottawa",en:"University of Ottawa",ar:"جامعة أوتاوا"},i:{fr:"Université bilingue",en:"Bilingual university",ar:"جامعة ثنائية اللغة"},p:"613-562-5700"}
+]},
+{id:"quotidien",n:{fr:"Vie quotidienne et communauté",en:"Daily life and community",ar:"الحياة اليومية والمجتمع"},items:[
+{t:{fr:"Obtenir une carte Presto",en:"Get a Presto card",ar:"احصل على بطاقة Presto"},d:{fr:"Pour l'autobus et l'O-Train d'OC Transpo. Vérifiez les tarifs réduits.",en:"For OC Transpo buses and the O-Train. Check for reduced fares.",ar:"للحافلات وقطار O-Train التابعين لـ OC Transpo. تحقّق من الأسعار المخفّضة."}},
+{t:{fr:"Chercher un médecin de famille",en:"Look for a family doctor",ar:"ابحث عن طبيب عائلة"},d:{fr:"Inscrivez-vous à Accès Soins. En attendant, Santé811 répond jour et nuit.",en:"Register with Health Care Connect. Meanwhile, Health811 answers day and night.",ar:"سجّل في برنامج Health Care Connect. وفي الأثناء، يجيب Health811 ليلًا ونهارًا."}},
+{t:{fr:"Faire votre déclaration de revenus chaque année",en:"File your taxes every year",ar:"قدّم تصريحك الضريبي كل سنة"},d:{fr:"Même sans revenu : elle ouvre droit au crédit TPS/TVH et à d'autres prestations.",en:"Even with no income: it gives access to the GST/HST credit and other benefits.",ar:"حتى بدون دخل: يتيح لك الحصول على رصيد GST/HST وإعانات أخرى."}},
+{t:{fr:"Prendre une carte de la Bibliothèque publique d'Ottawa",en:"Get an Ottawa Public Library card",ar:"احصل على بطاقة المكتبة العامة في أوتاوا"},d:{fr:"Gratuite : livres, cours de langue, ateliers et accès Internet.",en:"Free: books, language courses, workshops and Internet access.",ar:"مجانية: كتب، دروس لغة، ورشات وإنترنت."}},
+{t:{fr:"S'équiper pour l'hiver",en:"Get ready for winter",ar:"استعدّ لفصل الشتاء"},d:{fr:"Manteau, bottes, tuque, mitaines. Friperies et banques de vêtements aident à petit prix.",en:"Coat, boots, hat, mittens. Thrift stores and clothing banks help at low cost.",ar:"معطف، أحذية، قبعة، قفازات. محلات الملابس المستعملة وبنوك الملابس تساعد بأسعار زهيدة."}},
+{t:{fr:"Repérer épiceries et associations de votre communauté",en:"Find your community's grocery stores and associations",ar:"تعرّف على محلات وجمعيات جاليتك"},d:{fr:"Pour retrouver des produits familiers et créer des liens.",en:"To find familiar products and build connections.",ar:"لتجد منتجات مألوفة وتبني علاقات."}}
+],res:[
+{n:"OC Transpo",i:{fr:"Horaires, Presto, tarifs",en:"Schedules, Presto, fares",ar:"المواعيد، Presto، الأسعار"},p:"613-560-1000"},
+{n:{fr:"Santé811",en:"Health811",ar:"Health811"},i:{fr:"Conseils santé gratuits, 24 h sur 24",en:"Free health advice, 24/7",ar:"نصائح صحية مجانية على مدار الساعة"},p:"811"},
+{n:"211 Ontario",i:{fr:"Services sociaux et communautaires près de chez vous",en:"Social and community services near you",ar:"خدمات اجتماعية ومجتمعية قريبة منك"},p:"211"},
+{n:{fr:"Santé publique Ottawa",en:"Ottawa Public Health",ar:"الصحة العامة في أوتاوا"},i:{fr:"Vaccins, santé familiale",en:"Vaccines, family health",ar:"اللقاحات وصحة العائلة"},p:"613-580-6744"}
+]}
+];
+const K="nd-v1";
+let st={statut:"tous",lang:"fr",done:{}};
+try{const v=JSON.parse(localStorage.getItem(K));if(v)st=Object.assign(st,v)}catch(e){}
+if(!T[st.lang])st.lang="fr";
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const L=x=>typeof x==="string"?x:(x[st.lang]||x.fr);
+const vis=x=>!x.s||st.statut==="tous"||x.s.includes(st.statut);
+const tel=p=>p.replace(/[^0-9]/g,"");
+const $=id=>document.getElementById(id);
+function render(){
+const t=T[st.lang];
+document.documentElement.lang=st.lang;
+document.documentElement.dir=st.lang==="ar"?"rtl":"ltr";
+for(const k of["h1","intro","plbl","slbl","f1","f2","reset"])$(k).textContent=t[k];
+$("langs").innerHTML=[["fr","FR"],["en","EN"],["ar","عربي"]].map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${st.lang===k}">${v}</button>`).join("");
+$("statuts").innerHTML=Object.keys(S).map(k=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${st.statut===k}">${L(S[k])}</button>`).join("");
+let all=0,ok=0;const toc=[];
+$("cats").innerHTML=C.map((c,ci)=>{
+const its=c.items.map((x,i)=>({...x,k:c.id+"-"+i})).filter(vis);
+const d=its.filter(x=>st.done[x.k]).length;all+=its.length;ok+=d;
+const full=its.length&&d===its.length;
+toc.push(`<a href="#${c.id}" class="${full?"ok":""}">${L(c.n)}</a>`);
+return `<section class="cat${full?" done":""}" id="${c.id}">
+<div class="stamp" aria-hidden="true">${t.stamp}</div>
+<span class="num">${t.step} ${ci+1}</span><h2>${L(c.n)}</h2>
+<div class="prog"><i style="width:${its.length?d/its.length*100:0}%"></i></div>
+<span class="cnt">${d} ${t.of} ${its.length} ${t.doneTxt}${full?" — "+t.fin:""}</span>
+<ul>${its.map(x=>`<li class="it"><label><input type="checkbox" data-k="${x.k}" ${st.done[x.k]?"checked":""}><span><b>${L(x.t)}</b><small>${L(x.d)}</small>${x.s&&st.statut==="tous"?`<span class="tag">${x.s.map(s=>L(S[s])).join(" · ")}</span>`:""}</span></label></li>`).join("")}</ul>
+<h3>${t.res}</h3>
+<div class="res">${c.res.filter(vis).map(r=>`<div class="r"><b>${L(r.n)}</b><span>${L(r.i)}</span>${r.p?`<a href="tel:${tel(r.p)}">${r.p}</a>`:""}${r.u?`<a href="${r.u}" target="_blank" rel="noopener">${r.u.replace(/^https:\/\/(www\.)?/,"").split("/")[0]}</a>`:""}</div>`).join("")}</div>
+</section>`}).join("");
+$("toc").innerHTML=toc.join("");
+$("pct").textContent=(all?Math.round(ok/all*100):0)+" %";
+$("cnt").textContent=ok+" / "+all;
+}
+$("langs").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;st.lang=b.dataset.l;save();render()});
+$("statuts").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;st.statut=b.dataset.s;save();render()});
+$("cats").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)st.done[k]=1;else delete st.done[k];save();render()});
+$("reset").addEventListener("click",()=>{st.done={};save();render()});
+render();
+try{if("serviceWorker" in navigator&&location.hostname.endsWith("github.io"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
